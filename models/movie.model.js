@@ -11,12 +11,13 @@ const movieSchema = new mongoose.Schema({
         type: String
     },
     releaseDate: {
-        type: Date
+        type: Date,
+        
     },
     length: {
         type: Number
     },
-    category: {
+    categoryId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Category"
     },
@@ -55,7 +56,7 @@ const movieSchema = new mongoose.Schema({
     });
 
 movieSchema.pre("save", function (next) {
-    if (this.isModified("name") || this.isNew) {
+    if (this.isModified("movieName") || this.isNew) {
         this.slug = slugify(this.movieName, {
             lower: true,
             strict: true, // özel karakterleri temizler
