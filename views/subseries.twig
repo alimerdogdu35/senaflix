@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ series.seriesName }} - Detay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen lex items-center justify-center p-8">
+  <div class="max-w-5xl mx-auto">
+    <h1 class="text-4xl font-bold mb-4 text-center">{{ series.seriesName }}</h1>
+
+      <div class="flex justify-center mb-6">
+    <img src="{{ series.seriesCover }}" alt="{{ series.seriesName }}" class="rounded-lg mb-6 w-full max-w-xl">
+         </div>
+
+    <div class="text-lg space-y-2 text-center" >
+      <p><strong>Yıl:</strong> {{ series.relaseDate|date("Y")}}</p>
+      <p><strong>Yönetmen:</strong> {{ series.director }}</p>
+      <p><strong>Oyuncular:</strong> {{ series.casts }}</p>
+      <p><strong>Açıklama:</strong> {{ series.seriesDesc }}</p>
+    </div>
+
+    {% if series.season %}
+      <div class="mt-8">
+        <h2 class="text-2xl font-semibold mb-4">Sezonlar</h2>
+        {% for season in series.season %}
+          <div class="mb-6">
+            <h3 class="text-xl font-bold mb-2">Sezon {{ season.season}}</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {% for episode in season.episodes %}
+                <div class="bg-gray-800 p-4 rounded shadow">
+                  <h4 class="font-semibold">{{ episode.episodeName }}</h4>
+                  {% if episode.cover %}
+                    <img src="{{ episode.cover }}" alt="Bölüm görseli" class="mt-2 rounded w-full h-32 object-cover">
+                  {% endif %}
+                    <p class="text-sm mt-1 text-center">{{ episode.length }}dk.</p>
+                  <p class="text-sm mt-1">{{ episode.episodeDesc }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="mt-6 text-center" >
+      <a href="/" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Ana Sayfaya Dön</a>
+    </div>
+  </div>
+</body>
+</html>

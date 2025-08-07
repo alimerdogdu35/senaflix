@@ -23,7 +23,9 @@ const categorySchema = new mongoose.Schema(
         isDeleted: {
             type: Boolean,
             default: true
-        }
+        },
+        
+        
         // movies: [
         //   {
         //     type: mongoose.Schema.Types.ObjectId,

@@ -5,4 +5,6 @@ const movieController =require("../controllers/movie.controller");
 router.post("/create", movieController.createMovie);
 
 
+router.get("/:id",movieController.subMovies);
+
 module.exports = router;
