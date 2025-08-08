@@ -14,6 +14,7 @@ const movieSchema = new mongoose.Schema({
         type: Date,
         
     },
+    trailerYoutubeId: { type: String } ,
     length: {
         type: Number
     },
@@ -22,7 +23,8 @@ const movieSchema = new mongoose.Schema({
         ref: "Category"
     },
     slug: {
-        type: String
+        type: String,
+        unique:true
     },
     casts: [{
         type: String

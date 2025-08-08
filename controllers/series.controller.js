@@ -12,13 +12,16 @@ exports.createSeries = async (req, res) => {
 exports.subSeries = async (req,res)=>{
 
     try {
-        const series = await Series.findById(req.params.id).lean();
+        const slug = req.params.slug;
+        const series = await Series.findOne({ slug: slug });
         if (!series) return res.status(404).send("Dizi bulunamadı");
         res.render("subseries", { series });
       } catch (err) {
         console.error("Dizi detay hatası:", err);
         res.status(500).send("Sunucu hatası");
+        return;
       }
     
     
 }
+

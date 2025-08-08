@@ -13,11 +13,13 @@ exports.createMovie = async (req, res) => {
 
 exports.subMovies = async (req,res)=>{
     try {
-        const movie = await Movie.findById(req.params.id).lean();
+      const slug = req.params.slug;
+      const movie = await Movie.findOne({ slug: slug });
         if (!movie) return res.status(404).send("Film bulunamadı");
         res.render("submovie", { movie });
       } catch (err) {
         console.error("Film detay hatası:", err);
         res.status(500).send("Sunucu hatası");
+        return;
       }
     };

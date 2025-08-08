@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <title>{{ movie.movieName }} - Detay</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-black text-white h-screen flex items-center justify-center">
-  <div class="w-full max-w-5xl p-8 overflow-y-auto max-h-screen">
+{% extends "base.twig" %}
+
+{% block title %}<title>{{ movie.movieName }} - Detay</title>{% endblock %}
+
+
+  {% block content %}
+
+  <div class="max-w-5xl mx-auto py-20 px-4">
     <h1 class="text-4xl font-bold mb-4 text-center">{{ movie.movieName }}</h1>
     
     <div class="flex justify-center mb-6">
@@ -14,15 +13,16 @@
     </div>
 
     <div class="text-center text-lg space-y-2">
+      <p class="text-sm mt-1 text-center">{{ movie.length }}dk.</p>
       <p><strong>Yıl:</strong> {{ movie.releaseDate|date("Y") }}</p>
+    
       <p><strong>Yönetmen:</strong> {{ movie.director }}</p>
       <p><strong>Oyuncular:</strong> {{ movie.casts }}</p>
       <p><strong>Açıklama:</strong> {{ movie.movieDesc }}</p>
     </div>
 
     <div class="mt-6 text-center">
-      <a href="/" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Ana Sayfaya Dön</a>
+      <a href="/trailer/{{ movie.slug }}" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">ŞİMDİ İZLE</a>
     </div>
   </div>
-</body>
-</html>
+{% endblock %}

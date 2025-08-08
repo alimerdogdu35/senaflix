@@ -34,6 +34,7 @@ const seriesSchema = new mongoose.Schema({
     releaseDate: {
         type: Date
     },
+    trailerYoutubeId: { type: String } ,
 
     length: {
         type: Number
@@ -43,7 +44,8 @@ const seriesSchema = new mongoose.Schema({
         ref: "Category"
     },
     slug: {
-        type: String
+        type: String,
+        unique:true
     },
     casts: [{
         type: String

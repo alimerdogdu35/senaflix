@@ -5,7 +5,7 @@ const seriesController =require("../controllers/series.controller");
 
 
 
-router.get("/:id",seriesController.subSeries);
+router.get("/:slug",seriesController.subSeries);
 
 
 router.post("/create", seriesController.createSeries);

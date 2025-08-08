@@ -20,6 +20,7 @@ mongoose.connect("mongodb://127.0.0.1/senaflixdb")
 })
 
 app.use("/", pageRoute);
+
 app.use("/category", categoryRoute);
 app.use("/movies", movieRoute);
 app.use("/series", seriesRoute);

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }} - Trailer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: black;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- iframe ID önemli -->
+<iframe
+  id="ytplayer"
+  width="100%"
+  height="500"
+  src="https://www.youtube.com/embed/{{ youtubeId }}?enablejsapi=1&autoplay=1&rel=0"
+  title="{{ title }} - Trailer"
+  allowfullscreen
+  class="rounded shadow-lg"
+></iframe>
+<div class="mt-6 text-center">
+      <a href="/" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Geri Dön</a>
+    </div>
+</body>
+
+
+<script>
+const slug = "{{ slug }}";
+  const youtubeId = "{{ youtubeId }}";
+  const title = "{{ title }}";
+const poster = {{ poster|json_encode|raw }};
+console.log("Slug:", slug);
+
+ // movie için
+
+
+  
+  // Her saniye izlenme süresini kaydet
+  let player;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player("ytplayer", {
+      events: {
+        onReady: onPlayerReady,
+        onStateChange: onPlayerStateChange,
+      },
+    });
+  } 
+  function onPlayerReady(event) {
+  const saved = localStorage.getItem("continueWatching_" + youtubeId);
+  if (saved) {
+    const data = JSON.parse(saved);
+    if (data.currentTime) {
+      player.seekTo(data.currentTime, true);
+    }
+  }
+}
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.PLAYING) {
+      setInterval(() => {
+        const currentTime = player.getCurrentTime();
+        const duration = player.getDuration();
+        const percent = Math.round((currentTime / duration) * 100);
+        if (percent < 95) {
+          localStorage.setItem("continueWatching_" + youtubeId, JSON.stringify({
+            youtubeId,
+            slug,
+            title,
+            progress: percent,
+            poster,
+            currentTime,
+          }));
+        } else {
+          localStorage.removeItem("continueWatching_" + youtubeId);
+        }
+      }, 3000); // 3 saniyede bir
+    }
+  }
+
+  // YouTube API yükle
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+</script>
+
+
+
+
+</html>
