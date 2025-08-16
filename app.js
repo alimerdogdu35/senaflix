@@ -9,10 +9,21 @@ app.use(express.urlencoded({ extended: true }));
 app.set("view engine", "twig");
 app.use(express.static('public'));
 
+
+app.use(session({
+    secret: '2222424313', // .env dosyasından alınması önerilir
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24 // 1 gün
+    }
+  }));
+
 const pageRoute = require("./routes/page.route")
 const categoryRoute = require("./routes/category.route")
 const movieRoute = require("./routes/movie.route")
 const seriesRoute = require("./routes/series.route")
+const userRoute = require("./routes/user.route")
 
 mongoose.connect("mongodb://127.0.0.1/senaflixdb")
 .then(() => {
@@ -20,7 +31,7 @@ mongoose.connect("mongodb://127.0.0.1/senaflixdb")
 })
 
 app.use("/", pageRoute);
-
+app.use("/",userRoute);
 app.use("/category", categoryRoute);
 app.use("/movies", movieRoute);
 app.use("/series", seriesRoute);

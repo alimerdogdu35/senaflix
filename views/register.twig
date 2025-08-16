@@ -1,21 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - Netflix Clone</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix Oturum Aç</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f77eadf7-07e8-43c5-8fdb-165872c6a954.png') no-repeat center center/cover;
+      position: relative;
+      color: white;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 0;
+    }
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 450px;
+      margin: auto;
+      padding: 40px 20px 60px 20px;
+      background: rgba(0,0,0,0.75);
+      border-radius: 6px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.9);
+      margin-top: 7vh;
+    }
+    /* Netflix logo style */
+    .netflix-logo {
+      position: fixed;
+      top: 25px;
+      left: 25px;
+      font-family: 'Netflix Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      color: #e50914;
+      letter-spacing: -2px;
+      z-index: 20;
+      user-select: none;
+    }
+    /* Input styling */
+    input[type="email"],
+    input[type="text"],
+    input[type="password"] {
+      background: #333;
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 14px 18px;
+      color: white;
+      font-size: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+      outline-offset: 2px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="email"]:focus,
+     input[type="text"],
+    input[type="password"]:focus {
+      border-color: #e50914;
+      background: #222;
+    }
+    button.primary-btn {
+      background-color: #e50914;
+      border: none;
+      color: white;
+      padding: 14px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 4px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      transition: background-color 0.3s ease;
+    }
+    button.primary-btn:hover {
+      background-color: #f6121d;
+    }
+    button.secondary-btn {
+      background: #333;
+      border: none;
+      color: white;
+      padding: 12px 0;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 5px;
+      margin-bottom: 24px;
+      transition: background-color 0.3s ease;
+    }
+    button.secondary-btn:hover {
+      background-color: #444;
+    }
+    a {
+      color: #b3b3b3;
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #b3b3b3;
+      user-select: none;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #e50914;
+      cursor: pointer;
+    }
+    .small-text {
+      font-size: 12px;
+      color: #666;
+      margin-top: 20px;
+      line-height: 1.3;
+    }
+    .small-text a {
+      color: #0071eb;
+      font-weight: 500;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: white;
+      user-select: none;
+    }
+    .or-separator {
+      text-align: center;
+      color: #8c8c8c;
+      font-weight: 600;
+      margin: 12px 0 10px 0;
+      user-select: none;
+    }
+  </style>
 </head>
-<body class="bg-black flex items-center justify-center min-h-screen">
-  <div class="bg-black bg-opacity-80 p-8 rounded w-96">
-    <h1 class="text-3xl font-bold mb-6 text-white">Sign Up</h1>
-    <form class="flex flex-col space-y-4">
-      <input type="text" placeholder="Name" class="px-4 py-2 bg-gray-800 text-white rounded focus:outline-none">
-      <input type="email" placeholder="Email" class="px-4 py-2 bg-gray-800 text-white rounded focus:outline-none">
-      <input type="password" placeholder="Password" class="px-4 py-2 bg-gray-800 text-white rounded focus:outline-none">
-      <button class="bg-red-600 py-2 rounded hover:bg-red-700">Sign Up</button>
+<body>
+  <div class="netflix-logo" aria-label="Netflix logo" role="img">NETFLIX</div>
+
+  <main role="main" aria-labelledby="login-title">
+    <h1 id="login-title">Kayıt ol</h1>
+
+    <form action="/register" method="POST">
+     <label for="name" class="sr-only">İsim</label>
+      <input id="userName" type="text" placeholder="İsminiz" required autocomplete="username" />
+
+       <label for="email" class="sr-only">E-posta veya cep telefonu numarası</label>
+      <input id="email" type="email" placeholder="E-posta veya cep telefonu numarası" required autocomplete="username" />
+
+     
+
+      <label for="password" class="sr-only">Parola</label>
+      <input id="password" type="password" placeholder="Parola" required autocomplete="current-password" />
+
+      <input id="password" type="password" placeholder="Parola Tekrar" required autocomplete="current-password" />
+      <button type="submit" href="login" class="primary-btn">Kayıt Ol</button>
     </form>
-    <p class="mt-6 text-gray-400 text-sm">Already have an account? <a href="login.html" class="text-white hover:underline">Sign in</a>.</p>
-  </div>
+
+   
+
+ 
+   
+
+    <p style="text-align:center; color:#b3b3b3; font-size:14px; margin-top:14px; user-select:none;">
+      Netflix'e katılmak ister misiniz? <a href="#" tabindex="0" style="color:white; font-weight:700;">Şimdi kaydolun.</a>
+    </p>
+
+    <p class="small-text" style="margin-top:24px; user-select:none;">
+      Bu sayfa robot olmadığınızı kanıtlamak için Google reCAPTCHA tarafından korunuyor.<br />
+      <a href="#" tabindex="0">Daha fazla bilgi alın.</a>
+    </p>
+  </main>
 </body>
 </html>
+
